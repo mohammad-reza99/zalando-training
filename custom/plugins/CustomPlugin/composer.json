@@ -1,0 +1,27 @@
+{
+  "name": "custom-plugin/custom-plugin",
+  "description": "custom-plugin/custom-plugin",
+  "type": "shopware-platform-plugin",
+  "version": "1.0.0",
+  "license": "MIT",
+  "require": {
+    "shopware/core": "~6.7.0"
+  },
+  "extra": {
+    "shopware-plugin-class": "CustomPlugin\\CustomPlugin",
+    "label": {
+      "de-DE": "Custom Plugin",
+      "en-GB": "Custom Plugin"
+    }
+  },
+  "autoload": {
+    "psr-4": {
+      "CustomPlugin\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "CustomPlugin\\Tests\\": "tests/"
+    }
+  }
+}

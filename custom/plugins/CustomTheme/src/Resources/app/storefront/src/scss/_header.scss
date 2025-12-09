@@ -1,0 +1,98 @@
+.custom-top-bar {
+  background: #f2f2f2;
+  padding: 8px 0;
+}
+
+.main-header-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.top-bar-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.top-bar-content a {
+  text-decoration: none;
+  color: #000;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.top-bar-content a:hover {
+  text-decoration: underline;
+}
+
+.zalando-style-header {
+  padding: 15px 20px;
+}
+
+.header-left-menu {
+  gap: 20px;
+}
+
+.header-left-menu .menu-link {
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #000;
+}
+
+.header-left-menu .active {
+  background: #000;
+  color: #fff !important;
+  padding: 4px 12px;
+}
+
+.header-center-logo {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.header-center-logo img {
+  max-height: 38px;
+}
+
+.header-right-icons {
+  gap: 20px;
+}
+.main-gender-nav {
+  display: flex;
+  gap: 24px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.gender-link {
+  text-decoration: none;
+  color: #000;
+}
+
+.gender-link.active {
+  background: #000;
+  color: #fff;
+  padding: 6px 18px;
+}
+
+.header-logo-main-img {
+  max-height: 34px;
+  width: auto;
+  display: block;
+}
+
+.lang-link {
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  color: #000;
+}
+
+.header-actions-col .header-cart-btn,
+.header-actions-col .header-wishlist-btn,
+.header-actions-col .account-menu {
+  display: flex;
+  align-items: center;
+}
