@@ -1,0 +1,24 @@
+{% set topbarColor = config('CustomPlugin.config.topbarColor') %}
+{% set topbarContent = config('CustomPlugin.config.topbarContent') %}
+{% set topbarClose = config('CustomPlugin.config.topbarClose') %}
+{% set closeEffect = config('CustomPlugin.config.closeEffect') ?? 'default' %}
+{% set topbarPosition = config('CustomPlugin.config.topbarPosition') ?? 'top' %}
+
+{% set pluginOptions = {
+    closeEffect: closeEffect,
+} %}
+
+<div class="custom-top-bar custom-top-bar--{{topbarPosition}} text-white py-2" style="background-color: {{ topbarColor }};" data-close-topbar-plugin data-close-topbar-plugin-options='{{ pluginOptions|json_encode() }}'>
+	<div class=" container topbar-wrapper position-relative">
+		<div class="top-bar-content">
+			{{ topbarContent|raw }}
+		</div>
+
+		{% if topbarClose %}
+			<button class="close my-close-btn" id="topbarCloseBtn">
+				{% sw_icon 'x' style {size: 'xs'} %}
+			</button>
+
+		{% endif %}
+	</div>
+</div>

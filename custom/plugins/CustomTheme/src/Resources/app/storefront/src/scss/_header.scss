@@ -1,36 +1,9 @@
-.custom-top-bar {
-  background: #f2f2f2;
-  padding: 8px 0;
-}
-
-.main-header-container {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-.top-bar-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-}
-.top-bar-content a {
-  text-decoration: none;
-  color: #000;
-  font-size: 14px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.top-bar-content a:hover {
-  text-decoration: underline;
-}
-
 .zalando-style-header {
   padding: 15px 20px;
 }
 
 .header-left-menu {
-  gap: 20px;
+  gap: 10px;
 }
 
 .header-left-menu .menu-link {
@@ -77,12 +50,6 @@
   padding: 6px 18px;
 }
 
-.header-logo-main-img {
-  max-height: 34px;
-  width: auto;
-  display: block;
-}
-
 .lang-link {
   font-size: 14px;
   font-weight: 600;
@@ -90,9 +57,113 @@
   color: #000;
 }
 
-.header-actions-col .header-cart-btn,
-.header-actions-col .header-wishlist-btn,
-.header-actions-col .account-menu {
+// .header-actions-col .header-cart-btn,
+// .header-actions-col .header-wishlist-btn,
+// .header-actions-col .account-menu {
+//   display: flex;
+//   align-items: center;
+// }
+
+.header-actions-col {
+  flex: 1;
   display: flex;
-  align-items: center;
+  justify-content: flex-end;
+
+  #languagesDropdown-top-bar {
+    &::after {
+      display: none;
+    }
+
+    .top-bar-nav-text {
+      font-size: 0.825rem;
+      text-decoration: underline;
+      color: #000;
+    }
+  }
+
+  .icon {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+}
+
+.header-row {
+  --bs-gutter-x: 0;
+
+  @include media-breakpoint-up(md) {
+    padding-bottom: 0;
+  }
+}
+
+#searchCollapse {
+  display: block;
+}
+
+@media (min-width: 992px) {
+  #main-navigation-menu {
+    padding: 0;
+    min-height: 52px;
+
+    .main-navigation-menu-list {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 18px;
+      margin: 0;
+      padding: 0;
+      margin-right: 24px;
+
+      overflow-x: auto;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    .nav-item {
+      white-space: nowrap;
+    }
+
+    .main-navigation-link {
+      padding: 0 !important;
+      line-height: 52px;
+      font-size: 14px;
+      font-weight: 400;
+      color: #000;
+
+      &:hover {
+        text-decoration: none;
+      }
+
+      &.is-sale {
+        color: #d00 !important;
+        font-weight: 600;
+      }
+
+      &[title="Sale %"] {
+        color: #d00 !important;
+        font-weight: 600;
+      }
+    }
+
+    .dropdown-menu {
+      top: 100%;
+    }
+
+    .header-search,
+    .search-form,
+    .js-search-form {
+      margin-left: auto;
+    }
+
+    input[type="search"],
+    .form-control {
+      height: 40px;
+      border: 1px solid #222;
+      border-radius: 0;
+      box-shadow: none;
+      padding-left: 40px;
+    }
+  }
 }

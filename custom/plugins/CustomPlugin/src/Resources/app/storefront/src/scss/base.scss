@@ -1,0 +1,133 @@
+.custom-top-bar {
+  z-index: 1060;
+  width: 100%;
+  left: 0;
+
+  overflow: hidden;
+  max-height: 140px;
+  opacity: 1;
+  transform-origin: top;
+
+  transition: max-height 0.35s ease, opacity 0.25s ease, transform 0.25s ease,
+    padding 0.35s ease;
+
+  &--top {
+    top: 0;
+  }
+
+  &--footer {
+    bottom: 0;
+  }
+
+  &--center {
+    top: 50%;
+    left: 50%;
+    width: min(720px, calc(100% - 32px));
+    transform: translate(-50%, -50%);
+    border-radius: 12px;
+
+    .topbar-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px 44px 16px 16px;
+      gap: 12px;
+      color: black;
+    }
+
+    .top-bar-content {
+      width: 100%;
+    }
+  }
+
+  &--left,
+  &--right {
+    top: 0;
+    bottom: 0;
+    width: 320px;
+    height: 100vh;
+
+    max-height: none;
+    overflow: visible;
+
+    .topbar-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      height: 100%;
+      padding: 16px 16px 16px 16px;
+      padding-top: 44px;
+      gap: 12px;
+
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    .top-bar-content {
+      width: 100%;
+      white-space: normal;
+      word-break: break-word;
+    }
+  }
+
+  &--left {
+    left: 0;
+  }
+
+  &--right {
+    left: auto;
+    right: 0;
+  }
+
+  &.hide {
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(-6px);
+    padding: 0;
+  }
+
+  &--left,
+  &--right {
+    &.hide {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-8px);
+    }
+  }
+
+  &--right.hide {
+    transform: translateX(8px);
+  }
+
+  &--center.hide {
+    transform: translate(-50%, calc(-50% - 6px));
+  }
+}
+
+.my-close-btn {
+  background: transparent;
+  border: none;
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+
+  .icon {
+    color: #fff;
+  }
+}
+
+.custom-top-bar--left .my-close-btn,
+.custom-top-bar--right .my-close-btn {
+  top: 12px;
+  right: 12px;
+  transform: none;
+}
+
+.custom-top-bar--center .my-close-btn {
+  top: 12px;
+  right: 12px;
+  transform: none;
+}

@@ -1,57 +1,50 @@
 {% sw_extends '@Storefront/storefront/layout/header/header.html.twig' %}
+{% block layout_top_bar %}{% endblock %}
+
 {% block layout_header_search %}
-	<div class="col-12 col-lg-4 order-1 order-lg-1 header-search-col">
-		{% sw_include '@Storefront/storefront/layout/navbar/navbar.html.twig' %}
+	{% set tags = context.extensions.tags.elements %}
+	{% set currentTag = app.request.query.get('tag') %}
+
+	<div
+		class="col-12 col-lg-4 order-1 order-lg-1 header-tags-col">
+		{# {% sw_include '@Storefront/storefront/layout/navbar/navbar.html.twig' %} #}
+
+		<ul class="tag-list">
+			{% for tag in tags %}
+				<li class="tag-item">
+					<a href="?tag={{ tag.name|lower }}" class="tag-link {% if tag.name|lower == currentTag %}active{% endif %}">
+						<span class="tag-name">{{ tag.name }}</span>
+					</a>
+				</li>
+			{% endfor %}
+
+		</ul>
 	</div>
 {% endblock %}
-
-{% block layout_top_bar %}
-	{% sw_include '@Storefront/storefront/layout/header/custom-topbar.html.twig' %}
-{% endblock %}
-
-
 {% block layout_header_logo %}
 	<div class="col-12 col-lg-4 header-logo-col pb-sm-2 my-3 my-lg-0 d-flex justify-content-center order-2 order-lg-2">
 		{% sw_include '@Storefront/storefront/layout/header/logo.html.twig' %}
 	</div>
 {% endblock %}
+{% block layout_header_actions_account %}
+	{% block layout_header_actions_language %}
+		<div class="col-auto" style="margin-right: 10px; margin-top:2px;">
+			{% sw_include '@Storefront/storefront/layout/header/actions/language-widget.html.twig' %}
+		</div>
+	{% endblock %}
 
+	{{ parent() }}
 
-{% block layout_header_actions %}
-	<div class="col-12 col-lg-4 order-3 order-lg-3 header-actions-col d-flex justify-content-end align-items-center">
-
-		<a href="#" class="lang-link me-3">EN</a>
-
-
-		<span class="me-3 globe-icon">
-			{% sw_icon 'globe' %}
-		</span>
-
-
-		<div class="d-flex align-items-center gap-3">
-			{% if config('core.cart.wishlistEnabled') %}
-				{% block layout_header_actions_wishlist %}
-					<div class="header-wishlist">
-						<a class="btn header-wishlist-btn header-actions-btn" href="{{ path('frontend.wishlist.page') }}" title="{{ 'header.wishlist'|trans|striptags }}">
-							{% sw_include '@Storefront/storefront/layout/header/actions/wishlist-widget.html.twig' %}
-						</a>
-					</div>
-				{% endblock %}
-			{% endif %}
-
-			{% block layout_header_actions_account %}
-				<div class="account-menu">
-					{% sw_include '@Storefront/storefront/layout/header/actions/account-widget.html.twig' %}
-				</div>
-			{% endblock %}
-
-			{% block layout_header_actions_cart %}
-				<div class="header-cart" data-off-canvas-cart="true">
-					<a class="btn header-cart-btn header-actions-btn" href="{{ path('frontend.checkout.cart.page') }}" data-cart-widget="true" title="{{ 'checkout.cartTitle'|trans|striptags }}" aria-labelledby="cart-widget-aria-label" aria-haspopup="true">
-						{% sw_include '@Storefront/storefront/layout/header/actions/cart-widget.html.twig' %}
+	{% if config('core.cart.wishlistEnabled') %}
+		{% block layout_header_actions_wishlist_custom %}
+			<div class="col-auto">
+				<div class="header-wishlist">
+					<a class="btn header-wishlist-btn header-actions-btn" href="{{ path('frontend.wishlist.page') }}" title="{{ 'header.wishlist'|trans|striptags }}" aria-labelledby="wishlist-basket-live-area">
+						{% sw_include '@Storefront/storefront/layout/header/actions/wishlist-widget.html.twig' %}
 					</a>
 				</div>
-			{% endblock %}
-		</div>
-	</div>
+			</div>
+		{% endblock %}
+	{% endif %}
 {% endblock %}
+{% block layout_header_actions_wishlist %}{% endblock %}

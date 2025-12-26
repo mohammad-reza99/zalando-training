@@ -5,12 +5,70 @@
 
     <card>
         <title>Minimal configuration</title>
+        <title lang="de-DE">Minimal Config</title>
 
-        <input-field type="text">
-            <name>textField</name>
-            <label>Test field with default value</label>
-            <defaultValue>test</defaultValue>
+        <input-field type="bool">
+            <name>topbarClose</name>
+            <label>Close button</label>
         </input-field>
-    </card>
 
+        <input-field type="single-select">
+            <name>closeEffect</name>
+            <label>Close effect</label>
+            <options>
+                <option>
+                    <id>default</id>
+                    <name>Default</name>                  
+                </option>
+                <option>
+                    <id>fade</id>
+                    <name>Fade</name>         
+                </option>
+            </options>
+            <defaultValue>default</defaultValue>
+        </input-field>
+
+        <input-field type="single-select">
+            <name>topbarPosition</name>
+            <label>Topbar Position</label>
+            <label lang="de-DE">Topbar Position</label>
+            <options>
+                <option>
+                    <id>top</id>
+                    <name>Top (default)</name>                  
+                </option>
+                <option>
+                    <id>left</id>
+                    <name>Left</name>         
+                </option>
+                <option>
+                    <id>right</id>
+                    <name>Right</name>         
+                </option>
+                <option>
+                    <id>footer</id>
+                    <name>Footer</name>         
+                </option>
+                <option>
+                    <id>center</id>
+                    <name>Center (overlay)</name>         
+                </option>
+            </options>
+            <defaultValue>top</defaultValue>
+        </input-field>
+
+        
+
+
+        <input-field type="colorpicker">
+            <name>topbarColor</name>
+            <label>Color of topbar</label>
+        </input-field>
+
+        <input-field type="text-editor">
+            <name>topbarContent</name>
+            <label>Content of topbar</label>
+            <placeholder>Topbar Content</placeholder>
+        </input-field>      
+    </card>
 </config>

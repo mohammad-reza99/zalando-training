@@ -1,11 +1,7 @@
 {
   "name": "CustomTheme",
   "author": "Shopware AG",
-  "views": [
-     "@Storefront",
-     "@Plugins",
-     "@CustomTheme"
-  ],
+  "views": ["@Storefront", "@CustomTheme", "@Plugins"],
   "style": [
     "app/storefront/src/scss/overrides.scss",
     "@Storefront",
@@ -15,8 +11,8 @@
     "@Storefront",
     "app/storefront/dist/storefront/js/custom-theme/custom-theme.js"
   ],
-  "asset": [
-    "@Storefront",
-    "app/storefront/src/assets"
-  ]
+  "asset": ["@Storefront", "app/storefront/src/assets"],
+  "iconSets": {
+    "zalando": "app/storefront/src/assets/icon/zalando"
+  }
 }

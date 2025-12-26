@@ -1,0 +1,13 @@
+{% sw_extends '@Storefront/storefront/layout/header.html.twig' %}
+{% block base_navigation %}
+	<div class="custom-theme-navigation">
+		{{ parent() }}
+	</div>
+{% endblock %}
+
+{% block base_navigation_inner %}
+	<div class="container nav-main-inner d-flex justify-content-between align-items-center">
+		{{ parent() }}
+		{% sw_include '@Storefront/storefront/layout/header/search.html.twig' %}
+	</div>
+{% endblock %}

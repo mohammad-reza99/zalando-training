@@ -1,0 +1,13 @@
+{% sw_extends '@Storefront/storefront/component/listing/filter-panel.html.twig' %}
+{% block component_filter_panel_items %}
+	{% block component_filter_panel_sorting %}
+		<div class="filter-panel-sortings">
+			{% sw_include '@Storefront/storefront/component/sorting.html.twig' with {
+            current: listing.sorting,
+            sortings: listing.availableSortings
+        } %}
+		</div>
+	{% endblock %}
+
+	{{parent()}}
+{% endblock %}

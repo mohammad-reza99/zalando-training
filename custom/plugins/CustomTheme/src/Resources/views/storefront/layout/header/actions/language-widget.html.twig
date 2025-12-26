@@ -1,0 +1,20 @@
+{% sw_extends '@Storefront/storefront/layout/header/actions/language-widget.html.twig' %}
+
+{% block layout_header_actions_language_widget_content %}
+	{% set isoCode = context.languageInfo.localeCode|lower|split('-') %}
+	{% set language = isoCode[0] %}
+	{% set country = isoCode[1] %}
+
+
+	<div class="languages-menu dropdown">
+		<button class="btn dropdown-toggle top-bar-nav-btn" type="button" id="languagesDropdown-{{ position }}" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-label="{{ 'header.languageTrigger'|trans({ '%lang%': context.languageInfo.name })|striptags }}">
+			<span class="top-bar-nav-text d-none d-md-inline">{{ language|upper }}</span>
+
+			{% sw_icon 'global' style { pack: 'zalando' } %}
+		</button>
+
+		{% block layout_header_actions_languages_widget_form_items %}
+			{{ parent()}}
+		{% endblock %}
+	</div>
+{% endblock %}

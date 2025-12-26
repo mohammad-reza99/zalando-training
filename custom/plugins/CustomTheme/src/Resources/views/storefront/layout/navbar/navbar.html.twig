@@ -1,3 +1,8 @@
 {% sw_extends '@Storefront/storefront/layout/navbar/navbar.html.twig' %}
+{% block layout_navbar %}
+	{% block layout_navbar_nav_element %}
+		{{ parent() }}
+	{% endblock %}
+{% endblock %}
 
 {% block layout_navbar_menu_home %}{% endblock %}
