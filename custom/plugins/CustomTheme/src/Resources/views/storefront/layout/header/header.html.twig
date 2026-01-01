@@ -3,18 +3,20 @@
 
 {% block layout_header_search %}
 	{% set tags = context.extensions.tags.elements %}
-	{% set currentTag = app.request.query.get('tag') %}
-
-	<div
-		class="col-12 col-lg-4 order-1 order-lg-1 header-tags-col">
-		{# {% sw_include '@Storefront/storefront/layout/navbar/navbar.html.twig' %} #}
-
+	{% set currentTagId = context.extensions.currentTag.id ?? null %}
+	<div class="col-12 col-lg-4 order-1 order-lg-1 header-tags-col">
 		<ul class="tag-list">
 			{% for tag in tags %}
 				<li class="tag-item">
-					<a href="?tag={{ tag.name|lower }}" class="tag-link {% if tag.name|lower == currentTag %}active{% endif %}">
-						<span class="tag-name">{{ tag.name }}</span>
-					</a>
+					{% if currentTagId and tag.id == currentTagId %}
+						<a class="tag-link active" role="button" aria-pressed="true">
+							<span class="tag-name">{{ tag.name }}</span>
+						</a>
+					{% else %}
+						<a href="{{ path('custom.theme.context.tag', {'tagId': tag.id }) }}" class="tag-link">
+							<span class="tag-name">{{ tag.name }}</span>
+						</a>
+					{% endif %}
 				</li>
 			{% endfor %}
 

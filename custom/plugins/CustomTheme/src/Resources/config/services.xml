@@ -7,7 +7,15 @@
     <services>
         <service id="CustomTheme\Subscriber\FrontendSubscriber">
             <argument type="service" id="tag.repository"/>
+            <argument type="service" id="request_stack"/>
             <tag name="kernel.event_subscriber"/>
+        </service>
+
+        <service id="CustomTheme\Storefront\Controller\ContextTagController" public="true">
+            <argument type="service" id="tag.repository"/>
+            <call method="setContainer">
+                <argument type="service" id="service_container"/>
+            </call>
         </service>
     </services>
 </container>

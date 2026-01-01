@@ -8,7 +8,7 @@
         "shopware/core": "v6.7.4.2",
         "shopware/elasticsearch": "*",
         "shopware/storefront": "*",
-        "swag/paypal": "10.3.0",
+        "swag/paypal": "10.4.1",
         "symfony/flex": "~2"
     },
     "repositories": [

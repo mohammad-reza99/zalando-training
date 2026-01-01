@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "17baf8f06eceb5d1bf341357e41608cb",
+    "content-hash": "79f941ca685cb1ecc754dd61dee37e6e",
     "packages": [
         {
             "name": "async-aws/core",
@@ -5923,16 +5923,16 @@
         },
         {
             "name": "shopware/paypal-sdk",
-            "version": "v1.5.1",
+            "version": "v1.6.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/shopware/paypal-sdk.git",
-                "reference": "86d2620596911819e7e0c9b11cb8c7ec429db61e"
+                "reference": "66848d409aeacd8a2ac008da5f45c335a3135e29"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/shopware/paypal-sdk/zipball/86d2620596911819e7e0c9b11cb8c7ec429db61e",
-                "reference": "86d2620596911819e7e0c9b11cb8c7ec429db61e",
+                "url": "https://api.github.com/repos/shopware/paypal-sdk/zipball/66848d409aeacd8a2ac008da5f45c335a3135e29",
+                "reference": "66848d409aeacd8a2ac008da5f45c335a3135e29",
                 "shasum": ""
             },
             "require": {
@@ -5986,9 +5986,9 @@
             "description": "SDK to communicate with the PayPal API",
             "support": {
                 "issues": "https://github.com/shopware/paypal-sdk/issues",
-                "source": "https://github.com/shopware/paypal-sdk/tree/v1.5.1"
+                "source": "https://github.com/shopware/paypal-sdk/tree/v1.6.1"
             },
-            "time": "2025-10-30T12:37:34+00:00"
+            "time": "2025-12-04T17:42:37+00:00"
         },
         {
             "name": "shopware/storefront",
@@ -6231,11 +6231,11 @@
         },
         {
             "name": "swag/paypal",
-            "version": "10.3.0",
+            "version": "10.4.1",
             "dist": {
                 "type": "path",
                 "url": "custom/plugins/SwagPayPal",
-                "reference": "0ba1eb0be16d1d8feeb7b30f6f0c80afe0078a5b"
+                "reference": "72ce28d4b7c71c31ad734a65437fbf13e984254f"
             },
             "require": {
                 "shopware/core": "~6.7.0@dev",
